@@ -188,6 +188,8 @@ public class DrawArc : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        gravity = new Vector3(0, -a, 0);
+
         foreach (GameObject line_segment in line_segments)
         {
             Destroy(line_segment);
@@ -286,13 +288,37 @@ public class DrawArc : MonoBehaviour
 
     private void getAnswer()
     {
-        bool answer = 
-               (S && (convertToSingleDecimal(s_target) == s))
-            || (U && (new Vector2(convertToSingleDecimal(u_target.x), convertToSingleDecimal(u_target.y)) == u))
-            || (V && (new Vector2(convertToSingleDecimal(v_target.x), convertToSingleDecimal(v_target.y)) == v))
-            || (A && (convertToSingleDecimal(a_target) == a))
-            || (T && (convertToSingleDecimal(t_target) == t));
-        print($"{answer}");
+        bool answer = true;
+
+        if(S)
+        {
+            Debug.Log("Checking S");
+            answer = answer && (s_target == convertToSingleDecimal(s));
+        }
+
+        if(U)
+        {
+            Debug.Log("Checking U");
+            answer = answer && (u_target == convertToSingleDecimal(u));
+        }
+
+        if(V)
+        {
+            Debug.Log("Checking V");
+            answer = answer && (v_target == convertToSingleDecimal(v));
+        }
+
+        if(A)
+        {
+            Debug.Log("Checking A");
+            answer = answer && (a_target == convertToSingleDecimal(a));
+        }
+
+        if(T)
+        {
+            Debug.Log("Checking T");
+            answer = answer && (t_target == convertToSingleDecimal(t));
+        }
 
         GetComponent<clickScript>().answer(answer);
     }
@@ -302,12 +328,16 @@ public class DrawArc : MonoBehaviour
         return Mathf.Floor(val * 10.0f) / 10.0f;
     }
 
+    private Vector2 convertToSingleDecimal(Vector2 val)
+    {
+        return new Vector2(convertToSingleDecimal(val.x), convertToSingleDecimal(val.y));
+    }
+
     public void resetValues()
     {
         checking = false;
         pos_idx = 1;
         lerps = 0;
-        t = 0;
         canon_ball.transform.position = gameObject.transform.position - new Vector3(0, offset, 0);
         canon_ball.SetActive(false);
     }
