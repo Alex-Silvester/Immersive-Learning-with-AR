@@ -108,25 +108,10 @@ public class DrawArc : MonoBehaviour
     [SerializeField]
     float time_offset = 0;
 
-    [Header("Target Values")]
-    [SerializeField]
-    float s_target = 1.5f;
-    [SerializeField]
-    Vector2 u_target = new();
-    [SerializeField]
-    Vector2 v_target = new();
-    [SerializeField]
-    float a_target = 1.5f;
-    [SerializeField]
-    float t_target = 1.5f;
-
-    [Space(10)]
-    [Header("Target Distance")]
-    [SerializeField]
-    float s = 10;
-
     [Space(10)]
     [Header("Input values")]
+    [SerializeField]
+    float s = 10;
     [SerializeField]
     Vector2 u = new Vector2(1, 1);
     [SerializeField]
@@ -163,6 +148,18 @@ public class DrawArc : MonoBehaviour
     int pos_idx = 1;
     int lerps = 0;
     [SerializeField] int max_lerps = 1;
+
+    [Header("Target Values")]
+    [SerializeField]
+    float s_target = 1.5f;
+    [SerializeField]
+    Vector2 u_target = new();
+    [SerializeField]
+    Vector2 v_target = new();
+    [SerializeField]
+    float a_target = 1.5f;
+    [SerializeField]
+    float t_target = 1.5f;
 
     [Header("Check values")]
     [SerializeField] bool S = false;

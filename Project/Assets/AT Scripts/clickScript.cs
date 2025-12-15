@@ -64,5 +64,6 @@ public class clickScript : MonoBehaviour
     {
         background.color = default_color;
         cube_UI.gameObject.SetActive(false);
+        complete = false;
     }
 }
